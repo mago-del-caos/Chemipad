@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Chemipad — Juega, aprende y crea</title>
+<meta name="description" content="Chemipad: la tableta de juegos educativos de Chema y los Ju-bits. 20 juegos por inteligencias múltiples, idiomas, arcade y creación.">
+<link rel="icon" href="img/chema-1.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#7B2FF7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<style>
+:root{ --cielo:#8ED8FF; --crema:#FFF9EF; --tinta:#21313F; --suave:#5B7183; }
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html,body{ margin:0; padding:0; }
+body{ font-family:'Fredoka',system-ui,sans-serif; color:var(--tinta); background:linear-gradient(180deg,#79CFFF 0%,#CDEFFF 34%,#FFF3D6 100%); background-attachment:fixed; min-height:100vh; overflow-x:hidden; }
+body::before, body::after{ content:""; position:fixed; border-radius:50%; z-index:0; pointer-events:none; }
+body::before{ width:340px;height:340px; background:rgba(255,255,255,.35); top:-120px; right:-100px; }
+body::after{ width:260px;height:260px; background:rgba(255,214,90,.35); bottom:-90px; left:-80px; }
+button{ font-family:inherit; cursor:pointer; border:none; background:none; color:inherit; }
+img{ user-select:none; -webkit-user-drag:none; }
+
+/* ---------- Encabezado ---------- */
+header{ position:sticky; top:0; z-index:50; background:rgba(255,249,239,.92); backdrop-filter:blur(8px); border-bottom:4px solid #FFD65A; }
+.cab{ max-width:1060px; margin:0 auto; display:flex; align-items:center; gap:12px; padding:8px 14px; }
+.cab img.chema{ width:52px; height:64px; object-fit:contain; }
+.cab .tit{ line-height:1; }
+.cab .tit b{ font-size:30px; font-weight:700; letter-spacing:.5px; background:linear-gradient(90deg,#7B2FF7,#F107A3); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.cab .tit span{ display:block; font-size:13px; color:var(--suave); font-weight:500; margin-top:2px; }
+.cab .lado{ margin-left:auto; display:flex; align-items:center; gap:10px; }
+.pildora{ background:#fff; border:3px solid #FFD65A; border-radius:999px; padding:5px 14px; font-weight:700; font-size:18px; box-shadow:0 3px 0 #E8B93B; }
+.energia{ width:118px; }
+.energia .txt{ font-size:11px; font-weight:600; color:var(--suave); text-align:center; margin-bottom:3px; }
+.energia .barra{ height:14px; background:#E7EEF3; border-radius:99px; overflow:hidden; border:2px solid #fff; box-shadow:inset 0 2px 4px rgba(0,0,0,.12); }
+.energia .barra i{ display:block; height:100%; width:100%; background:linear-gradient(90deg,#58CC02,#9BE15D); border-radius:99px; transition:width 1s linear; }
+.energia.poco .barra i{ background:linear-gradient(90deg,#FF7A45,#FFB25E); }
+.energia.poco .txt{ color:#D95304; }
+.btn-sonido{ font-size:22px; background:#fff; border:3px solid #DCE7EE; border-radius:50%; width:44px; height:44px; box-shadow:0 3px 0 #B9CBD8; }
+.btn-sonido:active{ transform:translateY(2px); box-shadow:none; }
+
+main{ position:relative; z-index:1; max-width:1060px; margin:0 auto; padding:18px 14px 60px; }
+.saludo{ display:flex; gap:16px; align-items:center; background:#fff; border-radius:26px; padding:14px 18px; box-shadow:0 6px 0 rgba(33,49,63,.10); margin-bottom:22px; }
+.saludo img{ width:110px; height:110px; object-fit:cover; border-radius:20px; }
+.saludo h1{ margin:0 0 4px; font-size:clamp(21px,4.5vw,30px); }
+.saludo p{ margin:0; color:var(--suave); font-size:clamp(14px,2.6vw,17px); font-weight:500; }
+
+h2.seccion{ font-size:clamp(20px,4vw,26px); margin:26px 4px 12px; display:flex; align-items:center; gap:10px; }
+h2.seccion .num{ background:#7B2FF7; color:#fff; border-radius:12px; padding:2px 10px; font-size:.72em; box-shadow:0 3px 0 #5B21B6; }
+
+/* ---------- Rejillas y tarjetas ---------- */
+.rejilla{ display:grid; grid-template-columns:repeat(auto-fill,minmax(158px,1fr)); gap:14px; }
+.tarjeta{ background:#fff; border-radius:24px; padding:12px; text-align:center; box-shadow:0 6px 0 var(--sombra,#D8E2EA); border:3px solid #EFF5F9; transition:transform .12s; position:relative; }
+.tarjeta:active{ transform:translateY(4px) scale(.98); }
+.tarjeta .arte{ height:104px; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:56px; overflow:hidden; margin-bottom:10px; }
+.tarjeta .arte img{ width:100%; height:100%; object-fit:cover; }
+.tarjeta b{ display:block; font-size:17px; line-height:1.15; }
+.tarjeta span{ display:block; font-size:13px; color:var(--suave); font-weight:500; margin-top:3px; }
+.tarjeta .cinta{ position:absolute; top:10px; left:-6px; background:#FF4B4B; color:#fff; font-size:11px; font-weight:700; padding:3px 10px; border-radius:0 10px 10px 0; box-shadow:0 2px 0 #C62828; }
+
+/* ---------- Grupos por inteligencia ---------- */
+.grupo{ background:rgba(255,255,255,.65); border-radius:26px; padding:14px; margin-bottom:16px; border:3px solid #fff; }
+.grupo .cab-g{ display:flex; align-items:center; gap:12px; margin:2px 2px 12px; }
+.grupo .cab-g img{ width:58px; height:58px; border-radius:50%; object-fit:cover; border:4px solid var(--gc,#999); background:#fff; }
+.grupo .cab-g b{ font-size:20px; }
+.grupo .cab-g span{ display:block; font-size:13.5px; color:var(--suave); font-weight:500; }
+.grupo .cab-g .super{ margin-left:auto; font-size:12px; font-weight:700; color:#fff; background:var(--gc,#999); padding:5px 11px; border-radius:99px; text-align:center; }
+
+/* ---------- Capas (visor / juego / idiomas) ---------- */
+.capa{ position:fixed; inset:0; z-index:200; background:var(--crema); display:none; flex-direction:column; }
+.capa.abierta{ display:flex; }
+.capa .cab-c{ display:flex; align-items:center; gap:10px; padding:10px 12px; background:var(--cc,#7B2FF7); color:#fff; box-shadow:0 4px 0 rgba(0,0,0,.15); }
+.capa .cab-c b{ font-size:19px; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.capa .cab-c .avatar{ width:42px; height:42px; border-radius:50%; object-fit:cover; border:3px solid #fff; background:#fff; }
+.btn-atras,.btn-ext{ background:#fff; color:var(--tinta); font-weight:700; border-radius:999px; padding:9px 16px; font-size:16px; box-shadow:0 4px 0 rgba(0,0,0,.22); text-decoration:none; }
+.btn-atras:active,.btn-ext:active{ transform:translateY(3px); box-shadow:none; }
+.capa iframe{ flex:1; width:100%; border:none; background:#fff; }
+.capa .cuerpo{ flex:1; overflow-y:auto; padding:16px 14px 40px; max-width:860px; width:100%; margin:0 auto; }
+
+/* ---------- Piezas de juego ---------- */
+.enunciado{ font-size:clamp(20px,4.6vw,27px); font-weight:600; text-align:center; margin:8px 0 6px; line-height:1.3; }
+.pista{ text-align:center; color:var(--suave); font-weight:500; margin:0 0 14px; font-size:16px; }
+.escena{ font-size:92px; text-align:center; line-height:1.15; margin:8px 0; }
+.opciones{ display:grid; gap:12px; max-width:520px; margin:14px auto; }
+.opciones.cols{ grid-template-columns:1fr 1fr; }
+.opcion{ background:#fff; border:3px solid #DCE7EE; border-bottom-width:7px; border-radius:18px; padding:15px 12px; font-size:clamp(18px,4vw,22px); font-weight:600; transition:transform .1s; }
+.opcion:active{ transform:scale(.97); }
+.opcion.bien{ background:#D7FFB8; border-color:#58CC02; }
+.opcion.mal{ background:#FFDFDF; border-color:#FF4B4B; animation:sacude .3s; }
+@keyframes sacude{ 25%{transform:translateX(-6px);} 75%{transform:translateX(6px);} }
+.btn-grande{ display:block; margin:16px auto; background:#58CC02; color:#fff; font-size:20px; font-weight:700; border-radius:999px; padding:14px 34px; box-shadow:0 6px 0 #46A302; }
+.btn-grande:active{ transform:translateY(4px); box-shadow:0 2px 0 #46A302; }
+.btn-grande.azul{ background:#1CB0F6; box-shadow:0 6px 0 #1899D6; }
+.btn-grande.morado{ background:#7B2FF7; box-shadow:0 6px 0 #5B21B6; }
+.marcador{ display:flex; justify-content:center; gap:10px; margin:6px 0 4px; flex-wrap:wrap; }
+.marcador .dato{ background:#fff; border:3px solid #FFE9A8; border-radius:99px; padding:4px 14px; font-weight:700; }
+.mensaje-final{ text-align:center; padding:20px 10px; }
+.mensaje-final .trofeo{ font-size:84px; }
+.mensaje-final h3{ font-size:27px; margin:8px 0 4px; }
+.mensaje-final p{ color:var(--suave); font-weight:500; font-size:17px; }
+
+footer{ position:relative; z-index:1; text-align:center; color:var(--suave); font-weight:500; font-size:13.5px; padding:0 16px 34px; max-width:760px; margin:0 auto; }
+footer b{ color:var(--tinta); }
+
+/* ---------- Descanso ---------- */
+#descanso{ position:fixed; inset:0; z-index:999; display:none; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:22px; background:linear-gradient(160deg,#3B2E7A,#6D28D9 55%,#2563EB); color:#fff; overflow-y:auto; }
+#descanso.abierta{ display:flex; }
+#descanso img.chema{ width:120px; height:150px; object-fit:contain; filter:drop-shadow(0 8px 14px rgba(0,0,0,.35)); }
+#descanso h2{ font-size:clamp(28px,6vw,40px); margin:8px 0 2px; }
+#descanso .reloj{ font-size:clamp(56px,14vw,88px); font-weight:700; line-height:1; margin:6px 0; font-variant-numeric:tabular-nums; }
+#descanso .consejo{ background:rgba(255,255,255,.16); border:3px solid rgba(255,255,255,.4); border-radius:22px; padding:16px 20px; font-size:clamp(19px,4.4vw,25px); font-weight:600; max-width:520px; min-height:96px; display:flex; align-items:center; justify-content:center; transition:opacity .4s; }
+#descanso .mini{ opacity:.85; font-weight:500; margin-top:12px; }
+#descanso .tarjeta-reto{ background:#FFF9EF; color:var(--tinta); border-radius:26px; padding:20px; max-width:520px; width:100%; box-shadow:0 10px 0 rgba(0,0,0,.25); }
+#descanso .tarjeta-reto h3{ margin:0 0 4px; font-size:22px; }
+#descanso .tarjeta-reto .enunciado{ margin-top:4px; }
+#descanso .hecho{ font-size:64px; }
+.toast{ position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(90px); background:#21313F; color:#fff; font-weight:600; padding:12px 22px; border-radius:99px; z-index:500; transition:transform .35s; box-shadow:0 8px 20px rgba(0,0,0,.3); font-size:16px; max-width:92vw; text-align:center; }
+.toast.visible{ transform:translateX(-50%) translateY(0); }
+@media (max-width:560px){ .cab .tit b{ font-size:24px; } .energia{ width:86px; } .saludo img{ width:82px; height:82px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="cab">
+    <img class="chema" src="img/chema-1.png" alt="Chema">
+    <div class="tit"><b>Chemipad</b><span>Juega · Aprende · Crea</span></div>
+    <div class="lado">
+      <div class="energia" id="energia"><div class="txt">Tiempo de juego</div><div class="barra"><i id="barra-energia"></i></div></div>
+      <div class="pildora">⭐ <span id="estrellas">0</span></div>
+      <button class="btn-sonido" id="btn-sonido" aria-label="Sonido">🔊</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="saludo">
+    <img src="img/grupo.jpg" alt="Chema y los Ju-bits">
+    <div>
+      <h1>¡Hola! Soy Chema 🦅</h1>
+      <p>Bienvenido a tu Chemipad. Aquí juegas conmigo y con los Ju-bits: cada uno te entrena un superpoder distinto. Juega 15 minutos y descansa 5, como los campeones.</p>
+    </div>
+  </div>
+
+  <h2 class="seccion"><span class="num">1</span> Aprende jugando con los Ju-bits</h2>
+  <div id="grupos-juegos"></div>
+
+  <h2 class="seccion"><span class="num">2</span> Idiomas con Vera</h2>
+  <div class="rejilla">
+    <button class="tarjeta" style="--sombra:#B9E3F5" onclick="Idiomas.abrir()">
+      <div class="arte" style="background:linear-gradient(135deg,#DFF3FF,#FFE9F4); font-size:44px;">🇬🇧 🇫🇷 🇨🇳</div>
+      <b>Aprende idiomas</b><span>Inglés · Francés · Chino, paso a paso como un juego</span>
+    </button>
+    <button class="tarjeta" style="--sombra:#FFE1A8" onclick="abrirVisor('Ju-bits Kids','https://mago-del-caos.github.io/Ju-bits-kids-/')">
+      <div class="arte"><img src="img/grupo.jpg" alt="Ju-bits Kids"></div>
+      <b>Ju-bits Kids</b><span>Platica y aprende con tus 9 compañeros</span>
+    </button>
+  </div>
+
+  <h2 class="seccion"><span class="num">3</span> Juegos de Chema</h2>
+  <div class="rejilla">
+    <button class="tarjeta" style="--sombra:#F5C542" onclick="abrirVisor('Chema JamJam','https://mago-del-caos.github.io/minijuegos/chema-jamjam.html')">
+      <div class="arte"><img src="img/jamjam.jpg" alt="Chema JamJam"></div>
+      <b>Chema JamJam</b><span>Come galletas y escapa de los fantasmas</span>
+      <span class="cinta">FAVORITO</span>
+    </button>
+    <button class="tarjeta" style="--sombra:#C4B5FD" onclick="abrirVisor('Tetris','https://mago-del-caos.github.io/minijuegos/tetris.html')">
+      <div class="arte" style="background:linear-gradient(135deg,#EDE9FE,#FCE7F3);">🧩</div>
+      <b>Tetris</b><span>Encaja las piezas sin dejar huecos</span>
+    </button>
+    <button class="tarjeta" style="--sombra:#A7F3D0" onclick="abrirVisor('Avión de Chema','https://mago-del-caos.github.io/minijuegos/avion.html')">
+      <div class="arte" style="background:linear-gradient(135deg,#ECFDF5,#E0F2FE);">✈️</div>
+      <b>Avión de Chema</b><span>Vuela y esquiva los obstáculos</span>
+    </button>
+    <button class="tarjeta" style="--sombra:#FBCFE8" onclick="abrirVisor('Flappy y Angry','https://mago-del-caos.github.io/minijuegos/juegos.html')">
+      <div class="arte" style="background:linear-gradient(135deg,#FFF1F2,#FEF3C7);">🐤</div>
+      <b>Flappy y Angry</b><span>Dos juegos clásicos en uno</span>
+    </button>
+    <button class="tarjeta" style="--sombra:#BFDBFE" onclick="abrirVisor('Pon — Ping pong','https://mago-del-caos.github.io/ejemplo2/')">
+      <div class="arte" style="background:linear-gradient(135deg,#EFF6FF,#ECFDF5);">🏓</div>
+      <b>Pon</b><span>Ping pong contra la máquina</span>
+    </button>
+    <button class="tarjeta" style="--sombra:#DDD6FE" onclick="abrirVisor('JuvenChess','https://mago-del-caos.github.io/Juvenchess/')">
+      <div class="arte" style="background:linear-gradient(135deg,#F5F3FF,#FFF7ED);">♟️</div>
+      <b>JuvenChess</b><span>Ajedrez para pensar como campeón</span>
+    </button>
+  </div>
+
+  <h2 class="seccion"><span class="num">4</span> Crea y explora</h2>
+  <div class="rejilla">
+    <button class="tarjeta" style="--sombra:#FCA5A5" onclick="abrirVisor('¡Es cine! Fábrica de Videos','https://mago-del-caos.github.io/fabrica-de-videos-mi-alegr-a-/')">
+      <div class="arte" style="background:linear-gradient(135deg,#FEF2F2,#FFFBEB);">🎬</div>
+      <b>¡Es cine!</b><span>Crea tus propias películas animadas</span>
+    </button>
+    <button class="tarjeta" style="--sombra:#FDE68A" onclick="abrirVisor('Stickers de Chema','https://mago-del-caos.github.io/chema-navidad-stickers/')">
+      <div class="arte" style="background:linear-gradient(135deg,#FFFBEB,#F0FDF4);">🎄</div>
+      <b>Stickers de Chema</b><span>La colección de stickers navideños</span>
+    </button>
+  </div>
+</main>
+
+<footer>
+  <p><b>Chemipad</b> es un proyecto del Instituto Juventud del Estado de México · DIE — Departamento de Innovación Educativa.<br>
+  Branding: Chema y los Ju-bits (Vera, Numi, Cromi, Lira, Brini, Ami, Inti, Nati y Coni).<br>
+  Hecho con software libre y proyectos abiertos: tipografía Fredoka (OFL), canvas-confetti (ISC) y las librerías abiertas de la web.</p>
+</footer>
+
+<!-- Visor de juegos externos -->
+<div class="capa" id="visor" style="--cc:#21313F">
+  <div class="cab-c">
+    <button class="btn-atras" onclick="cerrarVisor()">← Volver</button>
+    <b id="visor-titulo">Juego</b>
+    <a class="btn-ext" id="visor-ext" href="#" target="_blank" rel="noopener">Abrir grande ↗</a>
+  </div>
+  <iframe id="visor-frame" title="Juego" allow="autoplay; fullscreen" allowfullscreen></iframe>
+</div>
+
+<!-- Capa de juego interno / idiomas -->
+<div class="capa" id="juego" style="--cc:#7B2FF7">
+  <div class="cab-c">
+    <button class="btn-atras" id="juego-atras">← Volver</button>
+    <img class="avatar" id="juego-avatar" src="img/chema-1.png" alt="">
+    <b id="juego-titulo">Juego</b>
+  </div>
+  <div class="cuerpo" id="juego-cuerpo"></div>
+</div>
+
+<!-- Descanso obligatorio -->
+<div id="descanso" role="alertdialog" aria-label="Hora de descansar">
+  <div id="descanso-fase1">
+    <img class="chema" src="img/chema-2.png" alt="Chema descansando">
+    <h2>¡Hora de descansar! 🌙</h2>
+    <div class="reloj" id="descanso-reloj">5:00</div>
+    <div class="consejo" id="descanso-consejo">Toma agua 💧</div>
+    <p class="mini">Jugaste 15 minutos como un campeón. Tu cuerpo y tus ojos también entrenan cuando descansan.</p>
+  </div>
+  <div id="descanso-fase2" style="display:none; width:100%; max-width:520px;">
+    <div class="hecho">🎉</div>
+    <h2 style="margin-bottom:12px;">¡Descanso cumplido!</h2>
+    <div class="tarjeta-reto">
+      <h3>Para volver a jugar, resuelve:</h3>
+      <div id="reto-cuerpo"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= Núcleo Chemipad (CP) ================= */
+const CP = {
+  estrellas: parseInt(localStorage.getItem('cp_estrellas') || '0', 10),
+  sonidoOn: localStorage.getItem('cp_sonido') !== '0',
+  usoSeg: 0, LIMITE: 15 * 60, DESCANSO: 5 * 60,
+  enDescanso: false, descansoRestante: 0, avisoDado: false,
+  _ac: null,
+  $(s){ return document.querySelector(s); },
+  sonido(tipo){
+    if(!this.sonidoOn) return;
+    try{
+      this._ac = this._ac || new (window.AudioContext || window.webkitAudioContext)();
+      const ac = this._ac, t = ac.currentTime;
+      const notas = tipo === 'bien' ? [523.25, 659.25, 783.99] : tipo === 'mal' ? [220, 185] : tipo === 'fin' ? [523.25, 659.25, 783.99, 1046.5] : [440];
+      notas.forEach((f, i) => {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t + i * 0.09);
+        g.gain.exponentialRampToValueAtTime(0.18, t + i * 0.09 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.09 + 0.22);
+        o.connect(g); g.connect(ac.destination);
+        o.start(t + i * 0.09); o.stop(t + i * 0.09 + 0.25);
+      });
+    }catch(e){}
+  },
+  sumarEstrellas(n){
+    this.estrellas += n;
+    localStorage.setItem('cp_estrellas', String(this.estrellas));
+    this.$('#estrellas').textContent = this.estrellas;
+    if(window.confetti) confetti({ particleCount: 70, spread: 75, origin: { y: 0.25 }, colors: ['#FFD65A','#58CC02','#1CB0F6','#F107A3'] });
+    this.sonido('fin');
+  },
+  toast(msg, ms){
+    const t = this.$('#toast'); t.textContent = msg; t.classList.add('visible');
+    clearTimeout(this._tt); this._tt = setTimeout(() => t.classList.remove('visible'), ms || 3200);
+  },
+  mezclar(a){ const x = a.slice(); for(let i = x.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; },
+  alAzar(a){ return a[Math.floor(Math.random() * a.length)]; },
+  /* ---------- Visor externo ---------- */
+  abrirVisor(titulo, url){
+    this.$('#visor-titulo').textContent = titulo;
+    this.$('#visor-ext').href = url;
+    this.$('#visor-frame').src = url;
+    this.$('#visor').classList.add('abierta');
+    this.sonido('click');
+  },
+  cerrarVisor(){
+    this.$('#visor').classList.remove('abierta');
+    this.$('#visor-frame').src = 'about:blank';
+  },
+  /* ---------- Capa de juego interno ---------- */
+  abrirJuego(titulo, avatar, color){
+    const c = this.$('#juego');
+    c.style.setProperty('--cc', color || '#7B2FF7');
+    this.$('#juego-titulo').textContent = titulo;
+    this.$('#juego-avatar').src = avatar || 'img/chema-1.png';
+    c.classList.add('abierta');
+    this.$('#juego-cuerpo').scrollTop = 0;
+  },
+  cerrarJuego(){
+    if(window.Juegos && Juegos.alCerrar) Juegos.alCerrar();
+    if(window.Idiomas && Idiomas.alCerrar) Idiomas.alCerrar();
+    this.$('#juego').classList.remove('abierta');
+    this.$('#juego-cuerpo').innerHTML = '';
+  }
+};
+function abrirVisor(t, u){ CP.abrirVisor(t, u); }
+function cerrarVisor(){ CP.cerrarVisor(); }
+document.getElementById('juego-atras').addEventListener('click', () => CP.cerrarJuego());
+document.getElementById('estrellas').textContent = CP.estrellas;
+const btnSonido = document.getElementById('btn-sonido');
+function pintaSonido(){ btnSonido.textContent = CP.sonidoOn ? '🔊' : '🔇'; }
+btnSonido.addEventListener('click', () => { CP.sonidoOn = !CP.sonidoOn; localStorage.setItem('cp_sonido', CP.sonidoOn ? '1' : '0'); pintaSonido(); CP.sonido('click'); });
+pintaSonido();
+
+/* ================= Descanso 15 / 5 ================= */
+const CONSEJOS = [
+  'Toma un vaso de agua 💧',
+  'Estira los brazos hasta el cielo 🙆',
+  'Mira lejos, por la ventana 👀',
+  'Camina un poco por tu casa 🚶',
+  'Respira profundo tres veces 🌬️',
+  'Come una fruta si tienes 🍎',
+  'Mueve los dedos y sacude las manos 🤲',
+  'Cierra los ojos y descansa la vista 😌',
+  'Ponte de pie y estira las piernas 🧍',
+  'Abraza a alguien de tu familia 🤗'
+];
+setInterval(() => {
+  const barra = CP.$('#barra-energia'), caja = CP.$('#energia');
+  if(CP.enDescanso){
+    CP.descansoRestante--;
+    const m = Math.floor(Math.max(CP.descansoRestante, 0) / 60), s = Math.max(CP.descansoRestante, 0) % 60;
+    CP.$('#descanso-reloj').textContent = m + ':' + String(s).padStart(2, '0');
+    if(CP.descansoRestante > 0 && CP.descansoRestante % 45 === 0){
+      const c = CP.$('#descanso-consejo'); c.style.opacity = 0;
+      setTimeout(() => { c.textContent = CP.alAzar(CONSEJOS); c.style.opacity = 1; }, 400);
+    }
+    if(CP.descansoRestante <= 0) mostrarReto();
+    return;
+  }
+  if(document.hidden) return;
+  CP.usoSeg++;
+  const rest = CP.LIMITE - CP.usoSeg;
+  barra.style.width = Math.max(0, rest / CP.LIMITE * 100) + '%';
+  caja.classList.toggle('poco', rest <= 120);
+  if(rest === 60 && !CP.avisoDado){ CP.avisoDado = true; CP.toast('⏰ En 1 minuto toca descansar, ve terminando tu juego'); }
+  if(rest <= 0) iniciarDescanso();
+}, 1000);
+function iniciarDescanso(){
+  CP.enDescanso = true; CP.descansoRestante = CP.DESCANSO; CP.avisoDado = false;
+  CP.$('#descanso-consejo').textContent = CP.alAzar(CONSEJOS);
+  CP.$('#descanso-fase1').style.display = 'block';
+  CP.$('#descanso-fase2').style.display = 'none';
+  CP.$('#descanso').classList.add('abierta');
+  CP.sonido('fin');
+}
+function fmtOp(op){ return op.texto; }
+function nuevaOperacion(){
+  const tipo = CP.alAzar(['+', '+', '-', '×', '÷']);
+  let a, b, r;
+  if(tipo === '+'){ a = 6 + Math.floor(Math.random() * 54); b = 4 + Math.floor(Math.random() * 46); r = a + b; }
+  else if(tipo === '-'){ a = 15 + Math.floor(Math.random() * 70); b = 3 + Math.floor(Math.random() * (a - 5)); r = a - b; }
+  else if(tipo === '×'){ a = 2 + Math.floor(Math.random() * 8); b = 2 + Math.floor(Math.random() * 8); r = a * b; }
+  else { b = 2 + Math.floor(Math.random() * 8); r = 2 + Math.floor(Math.random() * 8); a = b * r; }
+  const ops = new Set([r]);
+  while(ops.size < 3){ const d = r + CP.alAzar([-10, -5, -2, -1, 1, 2, 5, 10]); if(d >= 0) ops.add(d); }
+  return { texto: a + ' ' + tipo + ' ' + b + ' = ?', opciones: CP.mezclar([...ops]), correcta: r };
+}
+const PREGUNTAS = [
+  { p: '¿Qué planeta es el más grande del Sistema Solar?', o: ['Júpiter', 'Marte', 'La Tierra'], c: 0 },
+  { p: '¿Cuál es el océano más grande del mundo?', o: ['El Atlántico', 'El Pacífico', 'El Índico'], c: 1 },
+  { p: '¿Cuántos lados tiene un triángulo?', o: ['Cuatro', 'Cinco', 'Tres'], c: 2 },
+  { p: '¿Qué animal es el más grande del planeta?', o: ['El elefante', 'La ballena azul', 'La jirafa'], c: 1 },
+  { p: '¿Cuál es la capital de México?', o: ['Guadalajara', 'Monterrey', 'Ciudad de México'], c: 2 },
+  { p: '¿Qué órgano bombea la sangre por todo el cuerpo?', o: ['El corazón', 'El estómago', 'El pulmón'], c: 0 },
+  { p: '¿Cuántos días tiene una semana?', o: ['Cinco', 'Siete', 'Diez'], c: 1 },
+  { p: '¿Qué estrella nos da luz y calor?', o: ['La Luna', 'El Sol', 'Marte'], c: 1 },
+  { p: '¿Qué instrumento sirve para ver las estrellas de cerca?', o: ['El telescopio', 'El microscopio', 'La brújula'], c: 0 },
+  { p: '¿Cuál de estas palabras es un verbo?', o: ['Mesa', 'Correr', 'Bonito'], c: 1 },
+  { p: '¿Cuántas patas tiene una araña?', o: ['Seis', 'Diez', 'Ocho'], c: 2 },
+  { p: '¿Qué gas respiramos para vivir?', o: ['El oxígeno', 'El humo', 'El vapor'], c: 0 },
+  { p: '¿En qué continente está México?', o: ['Europa', 'América', 'África'], c: 1 },
+  { p: '¿Qué parte de la planta hace la comida con la luz del sol?', o: ['La raíz', 'El tallo', 'Las hojas'], c: 2 },
+  { p: '¿Cuántos minutos tiene una hora?', o: ['Sesenta', 'Cien', 'Treinta'], c: 0 },
+  { p: '¿Cuál es el animal terrestre más rápido?', o: ['El caballo', 'El guepardo', 'El león'], c: 1 },
+  { p: '¿Qué estación sigue después del invierno?', o: ['El otoño', 'El verano', 'La primavera'], c: 2 },
+  { p: '¿Cuál es el resultado de 9 × 10?', o: ['Noventa', 'Diecinueve', 'Novecientos'], c: 0 },
+  { p: '¿Qué metal atrae el imán?', o: ['La madera', 'El hierro', 'El plástico'], c: 1 },
+  { p: '¿Cómo se llama el satélite natural de la Tierra?', o: ['El Sol', 'Marte', 'La Luna'], c: 2 },
+  { p: '¿Cuántas vocales tiene el español?', o: ['Cinco', 'Seis', 'Cuatro'], c: 0 },
+  { p: '¿Qué animal vuela y es un mamífero?', o: ['El murciélago', 'El águila', 'La mariposa'], c: 0 },
+  { p: '¿Cuál es el río más largo de México?', o: ['El río Bravo', 'El río Lerma', 'El río Papaloapan'], c: 0 },
+  { p: '¿De qué están hechas las nubes?', o: ['De algodón', 'De humo', 'De gotitas de agua'], c: 2 }
+];
+function mostrarReto(){
+  CP.$('#descanso-fase1').style.display = 'none';
+  CP.$('#descanso-fase2').style.display = 'block';
+  const op = nuevaOperacion(), pr = CP.alAzar(PREGUNTAS);
+  const cuerpo = CP.$('#reto-cuerpo');
+  let paso = 0;
+  function pintaOp(){
+    cuerpo.innerHTML = '<p class="pista">Primero: una operación</p><p class="enunciado">' + fmtOp(op) + '</p>' +
+      '<div class="opciones cols">' + op.opciones.map(v => '<button class="opcion" data-v="' + v + '">' + v + '</button>').join('') + '</div>';
+    cuerpo.querySelectorAll('.opcion').forEach(b => b.addEventListener('click', () => {
+      if(parseInt(b.dataset.v, 10) === op.correcta){ CP.sonido('bien'); paso = 1; pintaPregunta(); }
+      else { b.classList.add('mal'); CP.sonido('mal'); setTimeout(() => b.classList.remove('mal'), 350); }
+    }));
+  }
+  function pintaPregunta(){
+    const orden = CP.mezclar(pr.o.map((t, i) => ({ t, ok: i === pr.c })));
+    cuerpo.innerHTML = '<p class="pista">¡Muy bien! Ahora: algo para estudiar</p><p class="enunciado">' + pr.p + '</p>' +
+      '<div class="opciones">' + orden.map(x => '<button class="opcion" data-ok="' + (x.ok ? 1 : 0) + '">' + x.t + '</button>').join('') + '</div>';
+    cuerpo.querySelectorAll('.opcion').forEach(b => b.addEventListener('click', () => {
+      if(b.dataset.ok === '1'){ CP.sonido('bien'); terminarDescanso(); }
+      else { b.classList.add('mal'); CP.sonido('mal'); setTimeout(() => b.classList.remove('mal'), 350); }
+    }));
+  }
+  pintaOp();
+}
+function terminarDescanso(){
+  CP.enDescanso = false; CP.usoSeg = 0;
+  CP.$('#descanso').classList.remove('abierta');
+  CP.$('#barra-energia').style.width = '100%';
+  CP.sumarEstrellas(1);
+  CP.toast('⭐ ¡+1 estrella por descansar como campeón! A jugar otros 15 minutos');
+}
+</script>
+<script>
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
+</script>
+<script src="juegos.js"></script>
+<script src="idiomas.js"></script>
+</body>
+</html>
