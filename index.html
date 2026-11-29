@@ -106,7 +106,7 @@ footer b{ color:var(--tinta); }
 /* ---------- Descanso ---------- */
 #descanso{ position:fixed; inset:0; z-index:999; display:none; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:22px; background:linear-gradient(160deg,#3B2E7A,#6D28D9 55%,#2563EB); color:#fff; overflow-y:auto; }
 #descanso.abierta{ display:flex; }
-#descanso img.chema{ width:120px; height:150px; object-fit:contain; filter:drop-shadow(0 8px 14px rgba(0,0,0,.35)); }
+#descanso img.chema{ width:172px; height:172px; object-fit:cover; border-radius:26px; border:4px solid rgba(255,255,255,.55); box-shadow:0 10px 22px rgba(0,0,0,.35); }
 #descanso h2{ font-size:clamp(28px,6vw,40px); margin:8px 0 2px; }
 #descanso .reloj{ font-size:clamp(56px,14vw,88px); font-weight:700; line-height:1; margin:6px 0; font-variant-numeric:tabular-nums; }
 #descanso .consejo{ background:rgba(255,255,255,.16); border:3px solid rgba(255,255,255,.4); border-radius:22px; padding:16px 20px; font-size:clamp(19px,4.4vw,25px); font-weight:600; max-width:520px; min-height:96px; display:flex; align-items:center; justify-content:center; transition:opacity .4s; }
@@ -118,6 +118,7 @@ footer b{ color:var(--tinta); }
 .toast{ position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(90px); background:#21313F; color:#fff; font-weight:600; padding:12px 22px; border-radius:99px; z-index:500; transition:transform .35s; box-shadow:0 8px 20px rgba(0,0,0,.3); font-size:16px; max-width:92vw; text-align:center; }
 .toast.visible{ transform:translateX(-50%) translateY(0); }
 @media (max-width:560px){ .cab .tit b{ font-size:24px; } .energia{ width:86px; } .saludo img{ width:82px; height:82px; } }
+.tarjeta .arte img{ width:100%; height:100%; object-fit:cover; display:block; }
 </style>
 </head>
 <body>
@@ -153,7 +154,7 @@ footer b{ color:var(--tinta); }
     </button>
     <button class="tarjeta" style="--sombra:#FFE1A8" onclick="abrirVisor('Ju-bits Kids','https://mago-del-caos.github.io/Ju-bits-kids-/')">
       <div class="arte"><img src="img/grupo.jpg" alt="Ju-bits Kids"></div>
-      <b>Ju-bits Kids</b><span>Platica y aprende con tus 9 compañeros</span>
+      <b>Ju-bits Kids</b><span>Platica y aprende con los 9 Ju-bits y los 3 de idiomas</span>
     </button>
   </div>
 
@@ -165,23 +166,23 @@ footer b{ color:var(--tinta); }
       <span class="cinta">FAVORITO</span>
     </button>
     <button class="tarjeta" style="--sombra:#C4B5FD" onclick="abrirVisor('Tetris','https://mago-del-caos.github.io/minijuegos/tetris.html')">
-      <div class="arte" style="background:linear-gradient(135deg,#EDE9FE,#FCE7F3);">🧩</div>
+      <div class="arte"><img src="img/sprites/numi-06.jpg" alt="Tetris"></div>
       <b>Tetris</b><span>Encaja las piezas sin dejar huecos</span>
     </button>
     <button class="tarjeta" style="--sombra:#A7F3D0" onclick="abrirVisor('Avión de Chema','https://mago-del-caos.github.io/minijuegos/avion.html')">
-      <div class="arte" style="background:linear-gradient(135deg,#ECFDF5,#E0F2FE);">✈️</div>
+      <div class="arte"><img src="img/sprites/brini-04.jpg" alt="Avión de Chema"></div>
       <b>Avión de Chema</b><span>Vuela y esquiva los obstáculos</span>
     </button>
     <button class="tarjeta" style="--sombra:#FBCFE8" onclick="abrirVisor('Flappy y Angry','https://mago-del-caos.github.io/minijuegos/juegos.html')">
-      <div class="arte" style="background:linear-gradient(135deg,#FFF1F2,#FEF3C7);">🐤</div>
+      <div class="arte"><img src="img/sprites/frenchi-11.jpg" alt="Flappy y Angry"></div>
       <b>Flappy y Angry</b><span>Dos juegos clásicos en uno</span>
     </button>
     <button class="tarjeta" style="--sombra:#BFDBFE" onclick="abrirVisor('Pon — Ping pong','https://mago-del-caos.github.io/ejemplo2/')">
-      <div class="arte" style="background:linear-gradient(135deg,#EFF6FF,#ECFDF5);">🏓</div>
+      <div class="arte"><img src="img/sprites/brini-12.jpg" alt="Pon"></div>
       <b>Pon</b><span>Ping pong contra la máquina</span>
     </button>
     <button class="tarjeta" style="--sombra:#DDD6FE" onclick="abrirVisor('JuvenChess','https://mago-del-caos.github.io/Juvenchess/')">
-      <div class="arte" style="background:linear-gradient(135deg,#F5F3FF,#FFF7ED);">♟️</div>
+      <div class="arte"><img src="img/sprites/coni-04.jpg" alt="JuvenChess"></div>
       <b>JuvenChess</b><span>Ajedrez para pensar como campeón</span>
     </button>
   </div>
@@ -189,11 +190,11 @@ footer b{ color:var(--tinta); }
   <h2 class="seccion"><span class="num">4</span> Crea y explora</h2>
   <div class="rejilla">
     <button class="tarjeta" style="--sombra:#FCA5A5" onclick="abrirVisor('¡Es cine! Fábrica de Videos','https://mago-del-caos.github.io/fabrica-de-videos-mi-alegr-a-/')">
-      <div class="arte" style="background:linear-gradient(135deg,#FEF2F2,#FFFBEB);">🎬</div>
+      <div class="arte"><img src="img/sprites/cromi-05.jpg" alt="¡Es cine!"></div>
       <b>¡Es cine!</b><span>Crea tus propias películas animadas</span>
     </button>
     <button class="tarjeta" style="--sombra:#FDE68A" onclick="abrirVisor('Stickers de Chema','https://mago-del-caos.github.io/chema-navidad-stickers/')">
-      <div class="arte" style="background:linear-gradient(135deg,#FFFBEB,#F0FDF4);">🎄</div>
+      <div class="arte"><img src="img/chema-2.png" alt="Stickers de Chema"></div>
       <b>Stickers de Chema</b><span>La colección de stickers navideños</span>
     </button>
   </div>
@@ -201,7 +202,7 @@ footer b{ color:var(--tinta); }
 
 <footer>
   <p><b>Chemipad</b> es un proyecto del Instituto Juventud del Estado de México · DIE — Departamento de Innovación Educativa.<br>
-  Branding: Chema y los Ju-bits (Vera, Numi, Cromi, Lira, Brini, Ami, Inti, Nati y Coni).<br>
+  Branding: Chema, los Ju-bits (Vera, Numi, Cromi, Lira, Brini, Ami, Inti, Nati y Coni) y los compañeros de idiomas (Angly, Frenchi y Nihao), todos con su sudadera de Juventud.<br>
   Hecho con software libre y proyectos abiertos: tipografía Fredoka (OFL), canvas-confetti (ISC) y las librerías abiertas de la web.</p>
 </footer>
 
@@ -228,7 +229,7 @@ footer b{ color:var(--tinta); }
 <!-- Descanso obligatorio -->
 <div id="descanso" role="alertdialog" aria-label="Hora de descansar">
   <div id="descanso-fase1">
-    <img class="chema" src="img/chema-2.png" alt="Chema descansando">
+    <img class="chema" id="descanso-img" src="img/sprites/inti-01.jpg" alt="Tus compañeros descansando contigo">
     <h2>¡Hora de descansar! 🌙</h2>
     <div class="reloj" id="descanso-reloj">5:00</div>
     <div class="consejo" id="descanso-consejo">Toma agua 💧</div>
@@ -253,6 +254,7 @@ const CP = {
   sonidoOn: localStorage.getItem('cp_sonido') !== '0',
   usoSeg: 0, LIMITE: 15 * 60, DESCANSO: 5 * 60,
   enDescanso: false, descansoRestante: 0, avisoDado: false,
+  POSES: ['sprites/inti-01.jpg','sprites/inti-06.jpg','sprites/inti-13.jpg','sprites/angly-16.jpg','sprites/frenchi-12.jpg','sprites/nihao-08.jpg'], poseD: 0,
   _ac: null,
   $(s){ return document.querySelector(s); },
   sonido(tipo){
@@ -343,6 +345,7 @@ setInterval(() => {
     CP.$('#descanso-reloj').textContent = m + ':' + String(s).padStart(2, '0');
     if(CP.descansoRestante > 0 && CP.descansoRestante % 45 === 0){
       const c = CP.$('#descanso-consejo'); c.style.opacity = 0;
+      CP.poseD = (CP.poseD + 1) % CP.POSES.length; CP.$('#descanso-img').src = 'img/' + CP.POSES[CP.poseD];
       setTimeout(() => { c.textContent = CP.alAzar(CONSEJOS); c.style.opacity = 1; }, 400);
     }
     if(CP.descansoRestante <= 0) mostrarReto();
@@ -359,6 +362,7 @@ setInterval(() => {
 function iniciarDescanso(){
   CP.enDescanso = true; CP.descansoRestante = CP.DESCANSO; CP.avisoDado = false;
   CP.$('#descanso-consejo').textContent = CP.alAzar(CONSEJOS);
+  CP.poseD = 0; CP.$('#descanso-img').src = 'img/' + CP.POSES[0];
   CP.$('#descanso-fase1').style.display = 'block';
   CP.$('#descanso-fase2').style.display = 'none';
   CP.$('#descanso').classList.add('abierta');

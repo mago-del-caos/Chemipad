@@ -98,7 +98,7 @@ const Juegos = {
         '<div class="cab-g"><img src="' + c.img + '" alt="' + c.nombre + '"><div><b>' + c.nombre + '</b><span>Inteligencia ' + c.intel.toLowerCase() + '</span></div><span class="super">' + c.super + '</span></div>' +
         '<div class="rejilla">' + juegos.map(j =>
           '<button class="tarjeta" style="--sombra:' + c.color + '55" onclick="Juegos.abrir(\'' + j.id + '\')">' +
-          '<div class="arte" style="background:' + c.color + '22;">' + j.icono + '</div>' +
+          '<div class="arte" style="background:' + c.color + '22;">' + (j.img ? '<img src="img/' + j.img + '" alt="">' : j.icono) + '</div>' +
           '<b>' + j.titulo + '</b><span>' + j.desc + '</span></button>').join('') + '</div></section>';
     }).join('');
   }
@@ -110,7 +110,7 @@ const PALABRAS = [
   { w: 'PERRO', e: '🐶' }, { w: 'FLOR', e: '🌸' }, { w: 'LIBRO', e: '📖' }, { w: 'TREN', e: '🚂' },
   { w: 'PELOTA', e: '⚽' }, { w: 'QUESO', e: '🧀' }, { w: 'LEÓN', e: '🦁' }, { w: 'MANZANA', e: '🍎' }
 ];
-Juegos.registrar({ id: 'completa-palabra', compa: 'vera', icono: '🔤', titulo: 'Completa la palabra', desc: 'Descubre la letra que falta',
+Juegos.registrar({ id: 'completa-palabra', compa: 'vera', icono: '🔤', img: 'sprites/vera-02.jpg', titulo: 'Completa la palabra', desc: 'Descubre la letra que falta',
   jugar(cont){
     const letras = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ';
     const rondas = CP.mezclar(PALABRAS).slice(0, 6).map(p => {
@@ -123,7 +123,7 @@ Juegos.registrar({ id: 'completa-palabra', compa: 'vera', icono: '🔤', titulo:
     });
     Juegos.quiz(cont, rondas);
   }});
-Juegos.registrar({ id: 'ordena-letras', compa: 'vera', icono: '🧩', titulo: 'Ordena las letras', desc: 'Toca las letras en orden y forma la palabra',
+Juegos.registrar({ id: 'ordena-letras', compa: 'vera', icono: '🧩', img: 'sprites/vera-09.jpg', titulo: 'Ordena las letras', desc: 'Toca las letras en orden y forma la palabra',
   jugar(cont){
     const banco = CP.mezclar(PALABRAS.filter(p => p.w.length >= 4 && p.w.length <= 6)).slice(0, 4);
     let idx = 0, aciertos = 0;
@@ -157,7 +157,7 @@ Juegos.registrar({ id: 'ordena-letras', compa: 'vera', icono: '🧩', titulo: 'O
     };
     pinta();
   }});
-Juegos.registrar({ id: 'palabra-escondida', compa: 'vera', icono: '🕵️', titulo: 'La palabra escondida', desc: 'Lee la pista y adivina la palabra',
+Juegos.registrar({ id: 'palabra-escondida', compa: 'vera', icono: '🕵️', img: 'sprites/vera-11.jpg', titulo: 'La palabra escondida', desc: 'Lee la pista y adivina la palabra',
   jugar(cont){
     const defs = [
       { d: 'Animal que ladra y es el mejor amigo de las personas', r: 'El perro', x: ['El gato', 'La vaca'], e: '🐶' },
@@ -176,7 +176,7 @@ Juegos.registrar({ id: 'palabra-escondida', compa: 'vera', icono: '🕵️', tit
   }});
 
 /* ================= NUMI · Lógico-matemática ================= */
-Juegos.registrar({ id: 'sumas-restas', compa: 'numi', icono: '➕', titulo: 'Sumas y restas', desc: 'Resuelve la operación correcta',
+Juegos.registrar({ id: 'sumas-restas', compa: 'numi', icono: '➕', img: 'sprites/numi-11.jpg', titulo: 'Sumas y restas', desc: 'Resuelve la operación correcta',
   jugar(cont){
     const rondas = [];
     for(let i = 0; i < 8; i++){
@@ -186,7 +186,7 @@ Juegos.registrar({ id: 'sumas-restas', compa: 'numi', icono: '➕', titulo: 'Sum
     }
     Juegos.quiz(cont, rondas);
   }});
-Juegos.registrar({ id: 'que-sigue', compa: 'numi', icono: '🔢', titulo: '¿Qué número sigue?', desc: 'Descubre el patrón de la serie',
+Juegos.registrar({ id: 'que-sigue', compa: 'numi', icono: '🔢', img: 'sprites/numi-07.jpg', titulo: '¿Qué número sigue?', desc: 'Descubre el patrón de la serie',
   jugar(cont){
     const gen = () => {
       const tipo = CP.alAzar(['+', '+', '-', '×2', '+10']);
@@ -205,7 +205,7 @@ Juegos.registrar({ id: 'que-sigue', compa: 'numi', icono: '🔢', titulo: '¿Qu�
     };
     Juegos.quiz(cont, Array.from({ length: 6 }, gen));
   }});
-Juegos.registrar({ id: 'cual-mayor', compa: 'numi', icono: '⚖️', titulo: '¿Cuál es mayor?', desc: 'Toca el número más grande',
+Juegos.registrar({ id: 'cual-mayor', compa: 'numi', icono: '⚖️', img: 'sprites/numi-10.jpg', titulo: '¿Cuál es mayor?', desc: 'Toca el número más grande',
   jugar(cont){
     const rondas = [];
     for(let i = 0; i < 8; i++){
@@ -220,7 +220,7 @@ Juegos.registrar({ id: 'cual-mayor', compa: 'numi', icono: '⚖️', titulo: '¿
   }});
 
 /* ================= CROMI · Visual-espacial ================= */
-Juegos.registrar({ id: 'memoria-parejas', compa: 'cromi', icono: '🃏', titulo: 'Memoria de parejas', desc: 'Voltea las cartas y encuentra los pares',
+Juegos.registrar({ id: 'memoria-parejas', compa: 'cromi', icono: '🃏', img: 'sprites/cromi-06.jpg', titulo: 'Memoria de parejas', desc: 'Voltea las cartas y encuentra los pares',
   jugar(cont){
     const frutas = CP.mezclar(['🍓', '🍌', '🍇', '🍊', '🍉', '🍒']).slice(0, 6);
     const cartas = CP.mezclar(frutas.concat(frutas).map((e, i) => ({ e, i })));
@@ -251,7 +251,7 @@ Juegos.registrar({ id: 'memoria-parejas', compa: 'cromi', icono: '🃏', titulo:
       grid.appendChild(b);
     });
   }});
-Juegos.registrar({ id: 'completa-patron', compa: 'cromi', icono: '🎨', titulo: 'Completa el patrón', desc: '¿Qué figura sigue en la serie?',
+Juegos.registrar({ id: 'completa-patron', compa: 'cromi', icono: '🎨', img: 'sprites/cromi-12.jpg', titulo: 'Completa el patrón', desc: '¿Qué figura sigue en la serie?',
   jugar(cont){
     const series = [
       { s: ['🔴', '🔵', '🔴', '🔵'], r: '🔴', x: ['🔵', '🟢'] },
@@ -269,7 +269,7 @@ Juegos.registrar({ id: 'completa-patron', compa: 'cromi', icono: '🎨', titulo:
     }));
     Juegos.quiz(cont, rondas);
   }});
-Juegos.registrar({ id: 'encuentra-diferente', compa: 'cromi', icono: '🔍', titulo: 'Encuentra el diferente', desc: 'Uno no es igual a los demás: encuéntralo',
+Juegos.registrar({ id: 'encuentra-diferente', compa: 'cromi', icono: '🔍', img: 'sprites/cromi-11.jpg', titulo: 'Encuentra el diferente', desc: 'Uno no es igual a los demás: encuéntralo',
   jugar(cont){
     const sets = [
       { a: '😊', b: '😄' }, { a: '🍎', b: '🍏' }, { a: '⭐', b: '🌟' }, { a: '🌸', b: '🌺' },
@@ -299,7 +299,7 @@ Juegos.registrar({ id: 'encuentra-diferente', compa: 'cromi', icono: '🔍', tit
   }});
 
 /* ================= LIRA · Musical ================= */
-Juegos.registrar({ id: 'simon-musical', compa: 'lira', icono: '🎹', titulo: 'Simón musical', desc: 'Escucha la melodía y repítela',
+Juegos.registrar({ id: 'simon-musical', compa: 'lira', icono: '🎹', img: 'sprites/lira-10.jpg', titulo: 'Simón musical', desc: 'Escucha la melodía y repítela',
   jugar(cont){
     const TECLAS = [
       { c: '#FF5964', f: 261.63, n: 'Do' }, { c: '#FFC53D', f: 329.63, n: 'Mi' },
@@ -343,7 +343,7 @@ Juegos.registrar({ id: 'simon-musical', compa: 'lira', icono: '🎹', titulo: 'S
       Juegos.after(500 + secuencia.length * 520 + 200, () => { msg.textContent = '¡Tu turno! Repite la melodía'; turnoNino = true; });
     });
   }});
-Juegos.registrar({ id: 'eco-ritmo', compa: 'lira', icono: '🥁', titulo: 'Eco del ritmo', desc: 'Lira toca un ritmo: repítelo en el tambor',
+Juegos.registrar({ id: 'eco-ritmo', compa: 'lira', icono: '🥁', img: 'sprites/lira-09.jpg', titulo: 'Eco del ritmo', desc: 'Lira toca un ritmo: repítelo en el tambor',
   jugar(cont){
     const PATRONES = [
       { nombre: 'El paseo', golpes: [0, 1, 2, 3] },
@@ -395,7 +395,7 @@ Juegos.registrar({ id: 'eco-ritmo', compa: 'lira', icono: '🥁', titulo: 'Eco d
   }});
 
 /* ================= BRINI · Corporal ================= */
-Juegos.registrar({ id: 'atrapa-estrellas', compa: 'brini', icono: '⭐', titulo: 'Atrapa estrellas', desc: 'Toca las estrellas antes de que se vayan: ¡muévete rápido!',
+Juegos.registrar({ id: 'atrapa-estrellas', compa: 'brini', icono: '⭐', img: 'sprites/brini-07.jpg', titulo: 'Atrapa estrellas', desc: 'Toca las estrellas antes de que se vayan: ¡muévete rápido!',
   jugar(cont){
     let puntos = 0, restan = 30, vivo = true;
     cont.innerHTML = '<div class="marcador"><span class="dato">⏱️ <b id="ae-t">30</b> s</span><span class="dato">⭐ <b id="ae-p">0</b></span></div>' +
@@ -419,7 +419,7 @@ Juegos.registrar({ id: 'atrapa-estrellas', compa: 'brini', icono: '⭐', titulo:
       if(restan <= 0){ vivo = false; clearInterval(reloj); Juegos.fin(cont, puntos >= 22 ? 3 : puntos >= 14 ? 2 : 1, '¡Atrapaste ' + puntos + ' estrellas en 30 segundos!'); }
     });
   }});
-Juegos.registrar({ id: 'copia-movimiento', compa: 'brini', icono: '🤸', titulo: 'Copia el movimiento', desc: 'Haz el movimiento de verdad y luego tócalo en orden',
+Juegos.registrar({ id: 'copia-movimiento', compa: 'brini', icono: '🤸', img: 'sprites/brini-02.jpg', titulo: 'Copia el movimiento', desc: 'Haz el movimiento de verdad y luego tócalo en orden',
   jugar(cont){
     const MOVS = [
       { e: '🙌', n: 'Manos arriba' }, { e: '👏', n: 'Aplaude' }, { e: '🦘', n: 'Salta' },
@@ -468,7 +468,7 @@ Juegos.registrar({ id: 'copia-movimiento', compa: 'brini', icono: '🤸', titulo
   }});
 
 /* ================= AMI · Interpersonal ================= */
-Juegos.registrar({ id: 'como-se-siente', compa: 'ami', icono: '💗', titulo: '¿Cómo se siente?', desc: 'Mira la carita y adivina la emoción',
+Juegos.registrar({ id: 'como-se-siente', compa: 'ami', icono: '💗', img: 'sprites/ami-02.jpg', titulo: '¿Cómo se siente?', desc: 'Mira la carita y adivina la emoción',
   jugar(cont){
     const emos = [
       { e: '😊', n: 'Feliz', s: 'Le regalaron justo lo que quería' },
@@ -487,7 +487,7 @@ Juegos.registrar({ id: 'como-se-siente', compa: 'ami', icono: '💗', titulo: '�
     }));
     Juegos.quiz(cont, rondas);
   }});
-Juegos.registrar({ id: 'buen-amigo', compa: 'ami', icono: '🤝', titulo: 'Buen amigo', desc: 'Elige lo que haría un buen amigo',
+Juegos.registrar({ id: 'buen-amigo', compa: 'ami', icono: '🤝', img: 'sprites/ami-05.jpg', titulo: 'Buen amigo', desc: 'Elige lo que haría un buen amigo',
   jugar(cont){
     const sits = [
       { s: 'Un compañero nuevo no conoce a nadie en el recreo. ¿Qué haces?', r: 'Lo invito a jugar con nosotros', x: ['Me río porque está solo', 'Lo ignoro y sigo jugando'] },
@@ -506,7 +506,7 @@ Juegos.registrar({ id: 'buen-amigo', compa: 'ami', icono: '🤝', titulo: 'Buen 
   }});
 
 /* ================= INTI · Intrapersonal ================= */
-Juegos.registrar({ id: 'respira-inti', compa: 'inti', icono: '🌬️', titulo: 'Respira con Inti', desc: 'Calma tu mente siguiendo la respiración',
+Juegos.registrar({ id: 'respira-inti', compa: 'inti', icono: '🌬️', img: 'sprites/inti-10.jpg', titulo: 'Respira con Inti', desc: 'Calma tu mente siguiendo la respiración',
   jugar(cont){
     cont.innerHTML = '<p class="enunciado">Respira conmigo, como las olas del mar 🌊</p>' +
       '<p class="pista" id="ri-fase">Prepárate… siéntate cómodo</p>' +
@@ -534,7 +534,7 @@ Juegos.registrar({ id: 'respira-inti', compa: 'inti', icono: '🌬️', titulo: 
     };
     Juegos.after(1200, respira);
   }});
-Juegos.registrar({ id: 'semaforo-emociones', compa: 'inti', icono: '🚦', titulo: 'El semáforo de mis emociones', desc: 'Reconoce lo que sientes y elige qué hacer',
+Juegos.registrar({ id: 'semaforo-emociones', compa: 'inti', icono: '🚦', img: 'sprites/inti-03.jpg', titulo: 'El semáforo de mis emociones', desc: 'Reconoce lo que sientes y elige qué hacer',
   jugar(cont){
     const casos = [
       { s: 'Perdiste tu lápiz favorito en la escuela.', siento: 'Tristeza', otras: ['Alegría', 'Orgullo'], hacer: 'Respiro y le digo a mi maestra lo que pasó', mal: ['Me enojo con todos', 'Escondo los lápices de otros'] },
@@ -553,7 +553,7 @@ Juegos.registrar({ id: 'semaforo-emociones', compa: 'inti', icono: '🚦', titul
   }});
 
 /* ================= NATI · Naturalista ================= */
-Juegos.registrar({ id: 'quien-soy-animal', compa: 'nati', icono: '🦉', titulo: '¿Quién soy?', desc: 'Lee las pistas y adivina el animal',
+Juegos.registrar({ id: 'quien-soy-animal', compa: 'nati', icono: '🦉', img: 'sprites/nati-01.jpg', titulo: '¿Quién soy?', desc: 'Lee las pistas y adivina el animal',
   jugar(cont){
     const animales = [
       { p: 'Tengo una trompa larga, orejas enormes y soy el animal terrestre más grande.', r: 'El elefante', e: '🐘', x: ['La jirafa', 'El hipopótamo'] },
@@ -571,7 +571,7 @@ Juegos.registrar({ id: 'quien-soy-animal', compa: 'nati', icono: '🦉', titulo:
     }));
     Juegos.quiz(cont, rondas);
   }});
-Juegos.registrar({ id: 'cuida-planeta', compa: 'nati', icono: '♻️', titulo: 'Cuida el planeta', desc: 'Cada cosa en su bote: recicla, orgánico o basura',
+Juegos.registrar({ id: 'cuida-planeta', compa: 'nati', icono: '♻️', img: 'sprites/nati-06.jpg', titulo: 'Cuida el planeta', desc: 'Cada cosa en su bote: recicla, orgánico o basura',
   jugar(cont){
     const items = [
       { e: '🍶', n: 'Botella de plástico vacía', b: 0 }, { e: '🍌', n: 'Cáscara de plátano', b: 1 },
@@ -590,7 +590,7 @@ Juegos.registrar({ id: 'cuida-planeta', compa: 'nati', icono: '♻️', titulo: 
   }});
 
 /* ================= CONI · Pensamiento en red ================= */
-Juegos.registrar({ id: 'conecta-ideas', compa: 'coni', icono: '🕸️', titulo: 'Conecta las ideas', desc: '¿Qué cosa va con esta? Une las parejas',
+Juegos.registrar({ id: 'conecta-ideas', compa: 'coni', icono: '🕸️', img: 'sprites/coni-09.jpg', titulo: 'Conecta las ideas', desc: '¿Qué cosa va con esta? Une las parejas',
   jugar(cont){
     const pares = [
       { e: '🔑', n: 'La llave', r: '🔒 El candado', x: ['🍌 El plátano', '⚽ El balón'] },
