@@ -1,5 +1,5 @@
 /* Chemipad · service worker v1 */
-const CACHE = 'chemipad-v4';
+const CACHE = 'chemipad-v5';
 const BASE = ['./', './index.html', './juegos.js', './idiomas.js', './manifest.webmanifest',
   './img/vera.jpg', './img/numi.jpg', './img/cromi.jpg', './img/lira.jpg', './img/brini.jpg',
   './img/ami.jpg', './img/inti.jpg', './img/nati.jpg', './img/coni.jpg', './img/grupo.jpg',
