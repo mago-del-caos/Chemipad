@@ -1,6 +1,6 @@
 /* ================= Idiomas con Vera · tipo Duolingo ================= */
 const IDIOMAS_DATA = {
-  en: { nombre: 'Inglés', bandera: '🇬🇧', lang: 'en-US', color: '#1CB0F6', lecciones: [
+  en: { nombre: 'Inglés', bandera: '🇬🇧', lang: 'en-US', color: '#1CB0F6', mascota: 'Angly', img: 'img/angly.jpg', lecciones: [
     { titulo: 'Saludos', icono: '👋', palabras: [
       { t: 'Hello', es: 'Hola' }, { t: 'Good morning', es: 'Buenos días' }, { t: 'Goodbye', es: 'Adiós' },
       { t: 'Please', es: 'Por favor' }, { t: 'Thank you', es: 'Gracias' }, { t: 'Friend', es: 'Amigo' },
@@ -16,7 +16,7 @@ const IDIOMAS_DATA = {
     { titulo: 'Números', icono: '🔢', palabras: [
       { t: 'One', es: '1' }, { t: 'Two', es: '2' }, { t: 'Three', es: '3' }, { t: 'Four', es: '4' },
       { t: 'Five', es: '5' }, { t: 'Six', es: '6' }, { t: 'Seven', es: '7' }, { t: 'Eight', es: '8' } ] } ] },
-  fr: { nombre: 'Francés', bandera: '🇫🇷', lang: 'fr-FR', color: '#EF7AA0', lecciones: [
+  fr: { nombre: 'Francés', bandera: '🇫🇷', lang: 'fr-FR', color: '#EF7AA0', mascota: 'Frenchi', img: 'img/frenchi.jpg', lecciones: [
     { titulo: 'Saludos', icono: '👋', palabras: [
       { t: 'Bonjour', es: 'Hola' }, { t: 'Bonsoir', es: 'Buenas tardes' }, { t: 'Au revoir', es: 'Adiós' },
       { t: "S'il vous plaît", es: 'Por favor' }, { t: 'Merci', es: 'Gracias' }, { t: 'Ami', es: 'Amigo' },
@@ -32,7 +32,7 @@ const IDIOMAS_DATA = {
     { titulo: 'Números', icono: '🔢', palabras: [
       { t: 'Un', es: '1' }, { t: 'Deux', es: '2' }, { t: 'Trois', es: '3' }, { t: 'Quatre', es: '4' },
       { t: 'Cinq', es: '5' }, { t: 'Six', es: '6' }, { t: 'Sept', es: '7' }, { t: 'Huit', es: '8' } ] } ] },
-  zh: { nombre: 'Chino', bandera: '🇨🇳', lang: 'zh-CN', color: '#FF4B4B', lecciones: [
+  zh: { nombre: 'Chino', bandera: '🇨🇳', lang: 'zh-CN', color: '#FF4B4B', mascota: 'Nihao', img: 'img/nihao.jpg', lecciones: [
     { titulo: 'Saludos', icono: '👋', palabras: [
       { t: '你好', p: 'nǐ hǎo', es: 'Hola' }, { t: '谢谢', p: 'xièxie', es: 'Gracias' }, { t: '再见', p: 'zàijiàn', es: 'Adiós' },
       { t: '朋友', p: 'péngyou', es: 'Amigo' }, { t: '老师', p: 'lǎoshī', es: 'Maestro' }, { t: '我', p: 'wǒ', es: 'Yo' },
@@ -81,15 +81,16 @@ const Idiomas = {
         const d = IDIOMAS_DATA[k], pr = this.datosIdioma(k);
         const hechas = Object.keys(pr.hechas).length;
         return '<button class="tarjeta" style="--sombra:' + d.color + '" onclick="Idiomas.ruta(\'' + k + '\')">' +
-          '<div class="arte" style="background:' + d.color + '22; font-size:64px;">' + d.bandera + '</div>' +
-          '<b>' + d.nombre + '</b><span>' + hechas + ' de ' + d.lecciones.length + ' lecciones · ' + pr.xp + ' XP</span></button>';
+          '<div class="arte"><img src="' + d.img + '" alt="' + d.mascota + '"></div>' +
+          '<b>' + d.nombre + ' con ' + d.mascota + ' ' + d.bandera + '</b><span>' + hechas + ' de ' + d.lecciones.length + ' lecciones · ' + pr.xp + ' XP</span></button>';
       }).join('') + '</div>';
   },
   ruta(k){
     this.clave = k;
     const d = IDIOMAS_DATA[k], pr = this.datosIdioma(k);
     const cont = CP.$('#juego-cuerpo');
-    CP.$('#juego-titulo').textContent = d.bandera + ' ' + d.nombre + ' · con Vera';
+    CP.$('#juego-titulo').textContent = d.bandera + ' ' + d.nombre + ' · con ' + d.mascota;
+    CP.$('#juego-avatar').src = d.img;
     cont.innerHTML = '<p class="enunciado">Tu camino de ' + d.nombre + '</p>' +
       '<p class="pista">Completa una lección para desbloquear la siguiente. Llevas ' + pr.xp + ' XP.</p>' +
       '<div style="display:flex; flex-direction:column; align-items:center; gap:16px; margin-top:10px;">' +
